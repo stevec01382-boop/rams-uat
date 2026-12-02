@@ -63,10 +63,10 @@ DNS for hutchi.tech is in AWS Lightsail (`rams` CNAME points at the production N
 - UAT testers: AV Projects (Tom Farr, Dave West, Robyn Calder), Technical Solutions (Chris New), Service & Support (Graham Robertson), IT Projects (Debbie Lindsey), Engineering (Luke Coughlan, Gary Curran).
 
 ## Open items
-- Run the 2026 library import on production (dry run first) once UAT is checked.
+- 2026 library confirmed on production by dry run on 2 Dec 2026 (all refs present, old entries archived). Do not re-run `--apply` there: it would overwrite admin edits.
 - Documents (UAT Test Plan v1.3, Release Test Pack, User/Admin guides, What's New) were updated on 2 Dec 2026. Update the What's New note and any affected guide with each release.
 - 10 COSHH assessments imported archived because unsigned: 04, 06, 11, 13, 15, 18, 19, 21, 25, 31. Restore each when Kevin signs it off.
 - SWM04 links to RA11 Abrasive Wheels, which isn't in the 2026 RA set. MS-BAL-01 Balustrading is archived with no replacement.
 - Method statement scope, PPE, plant and competence fields are stored but not yet shown in the app.
-- Housekeeping: delete the Netlify personal access token, `rams-production.env`, `C:\dev\hutchi-rams-old` and import backups when no longer needed.
+- Housekeeping: delete `rams-production.env`, `C:\dev\hutchi-rams-old` and import backups when no longer needed.
 - Upgrade ideas (parked): mobile-friendly layout/PWA, server-side drafts, archive/delete RAMS, QA review and remote signing, notifications, dashboards, short-form service RAMS, photo attachments, integrations, multi-language PDFs.
