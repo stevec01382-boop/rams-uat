@@ -6,3 +6,4 @@ dist
 
 scripts/library-backup-*.json
 scripts/library-import-2026/
+Claude outputs/
