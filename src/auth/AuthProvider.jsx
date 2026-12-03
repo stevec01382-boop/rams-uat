@@ -58,6 +58,22 @@ function InnerAuthProvider({ children }) {
     }
   }, [instance, account])
 
+  // Used when our own API rejects the token (401): forget the cached account
+  // and tokens, then go back to Microsoft for a fresh sign-in.
+  const reauthenticate = useCallback(async () => {
+    try {
+      await instance.clearCache(account ? { account } : undefined)
+    } catch (e) {
+      console.warn('Could not clear the cached Microsoft account', e)
+    }
+    instance.setActiveAccount(null)
+    try {
+      await instance.acquireTokenRedirect(loginRequest)
+    } catch (e) {
+      console.error('Could not start Microsoft sign-in', e)
+    }
+  }, [instance, account])
+
   useEffect(() => {
     if (inProgress === 'none' && !isAuthenticated) {
       instance.loginRedirect(loginRequest).catch((err) => {
@@ -78,9 +94,10 @@ function InnerAuthProvider({ children }) {
     login,
     logout,
     getAccessToken,
+    reauthenticate,
     inProgress,
     devMode: false,
-  }), [isAuthenticated, account, roles, isAdmin, isKnownUser, login, logout, getAccessToken, inProgress])
+  }), [isAuthenticated, account, roles, isAdmin, isKnownUser, login, logout, getAccessToken, reauthenticate, inProgress])
 
   if (!isAuthenticated) {
     return (

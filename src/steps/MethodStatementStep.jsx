@@ -2,6 +2,7 @@ import React from 'react'
 import { SectionCard, Text, TextArea } from '../components/Fields.jsx'
 import { useLibrary } from '../state/LibraryContext.jsx'
 import { blankCustomMS } from '../state/initialData.js'
+import { LibraryPickerGate } from '../components/LibraryStatus.jsx'
 
 export default function MethodStatementStep({ data, setSection, patch }) {
   const ms = data.methodStatement
@@ -51,6 +52,7 @@ export default function MethodStatementStep({ data, setSection, patch }) {
         title="11.0 Method Statement / Sequence of Operations"
         help="Select the relevant method statement(s) from the library for the activities actually being carried out on this project, or draft a bespoke sequence below."
       >
+        <LibraryPickerGate>
         <div className="lib-grid">
           {activeLibrary.map(item => {
             const sel = ms.selected.includes(item.ref)
@@ -65,6 +67,7 @@ export default function MethodStatementStep({ data, setSection, patch }) {
             )
           })}
         </div>
+        </LibraryPickerGate>
       </SectionCard>
 
       {ms.selected.length > 0 && (

@@ -2,6 +2,7 @@ import React from 'react'
 import { SectionCard, Text, TextArea } from '../components/Fields.jsx'
 import { useLibrary } from '../state/LibraryContext.jsx'
 import { blankCustomCOSHH } from '../state/initialData.js'
+import { LibraryPickerGate } from '../components/LibraryStatus.jsx'
 
 function addMonths(dateStr, months) {
   const d = new Date(dateStr)
@@ -45,6 +46,7 @@ export default function CoshhStep({ data, setSection }) {
         title="2.1 COSHH Risk Assessments Attached"
         help="List only the substances actually used on this job. Check the review date before attaching — an expired COSHH sheet must be reassessed against the current manufacturer's Safety Data Sheet, not copied from a similar product with just the date changed."
       >
+        <LibraryPickerGate>
         <div className="lib-grid">
           {activeLibrary.map(item => {
             const sel = c.selected.find(s => s.ref === item.ref)
@@ -67,6 +69,7 @@ export default function CoshhStep({ data, setSection }) {
             )
           })}
         </div>
+        </LibraryPickerGate>
       </SectionCard>
 
       {c.selected.length > 0 && (

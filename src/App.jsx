@@ -8,6 +8,7 @@ import Templates from './pages/Templates.jsx'
 import AdminTemplates from './pages/AdminTemplates.jsx'
 import { createInitialData } from './state/initialData.js'
 import { LibraryProvider } from './state/LibraryContext.jsx'
+import { LibraryBanner } from './components/LibraryStatus.jsx'
 import { useAuth } from './auth/AuthProvider.jsx'
 
 const DRAFT_KEY = 'hutchi-rams-draft-v1'
@@ -100,6 +101,7 @@ export default function App() {
     <LibraryProvider>
       <div className="app-shell" style={{ flexDirection: 'column', width: '100%' }}>
         <Topbar route={route} navigate={navigate} saveState={route.startsWith('new') || route.startsWith('edit') || route.startsWith('revise') ? saveState : null} />
+        <LibraryBanner />
         {body}
       </div>
     </LibraryProvider>

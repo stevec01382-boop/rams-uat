@@ -4,6 +4,7 @@ import { useLibrary } from '../state/LibraryContext.jsx'
 import { blankCustomRA, newId, today } from '../state/initialData.js'
 import HazardEditor from '../components/HazardEditor.jsx'
 import RiskPill from '../components/RiskPill.jsx'
+import { LibraryPickerGate } from '../components/LibraryStatus.jsx'
 
 function addMonths(dateStr, months) {
   const d = new Date(dateStr)
@@ -55,6 +56,7 @@ export default function RiskAssessmentsStep({ data, setSection }) {
         title="2.0 Risk Assessments Attached"
         help="Select only the RAs relevant to the actual scope of work from the Hutchi library, or add a project-specific one below. Check the review date — an expired RA must be reassessed before it's attached, not attached as-is."
       >
+        <LibraryPickerGate>
         <div className="lib-grid">
           {activeLibrary.map(item => {
             const sel = ra.selected.find(s => s.ref === item.ref)
@@ -77,6 +79,7 @@ export default function RiskAssessmentsStep({ data, setSection }) {
             )
           })}
         </div>
+        </LibraryPickerGate>
       </SectionCard>
 
       {ra.selected.length > 0 && (
