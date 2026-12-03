@@ -5,6 +5,15 @@ import { downloadPdf, getPdfBase64 } from '../lib/pdf.js'
 import { submitRams } from '../lib/api.js'
 import { useLibrary } from '../state/LibraryContext.jsx'
 import { useAuth } from '../auth/AuthProvider.jsx'
+import { LIBRARY_ERROR_MESSAGE } from '../components/LibraryStatus.jsx'
+
+// Shown in place of the PDF actions until the live library has loaded, so a
+// PDF is never produced with library RAs / COSHH / method statements missing.
+function PdfBlockedNotice({ loadFailed }) {
+  return loadFailed
+    ? <div className="banner error" role="alert" data-testid="pdf-blocked">{LIBRARY_ERROR_MESSAGE}. The PDF can't be generated until the library loads.</div>
+    : <p className="card-help" data-testid="pdf-waiting">Loading the library… the PDF can be generated once it has loaded.</p>
+}
 
 export default function ReviewStep({ data, patch, setData }) {
   const issues = overallReadiness(data)
@@ -16,7 +25,10 @@ export default function ReviewStep({ data, patch, setData }) {
 
   const filename = `RAMS-${(data.project.jobRef || 'draft').replace(/\s+/g, '_')}-${data.project.revision || 'Rev0'}.pdf`
 
+  const pdfBlocked = library.blocked
+
   async function handleDownload() {
+    if (pdfBlocked) return
     setDownloading(true)
     try {
       downloadPdf(data, library, filename)
@@ -26,6 +38,7 @@ export default function ReviewStep({ data, patch, setData }) {
   }
 
   async function handleSend() {
+    if (pdfBlocked) return
     setSending(true)
     setResult(null)
     try {
@@ -63,7 +76,8 @@ export default function ReviewStep({ data, patch, setData }) {
 
       <SectionCard title="Generate PDF">
         <p className="card-help">Produces the full branded RAMS document, including every signature captured so far.</p>
-        <button className="btn btn-secondary" disabled={downloading} onClick={handleDownload}>
+        {pdfBlocked && <PdfBlockedNotice loadFailed={library.loadFailed} />}
+        <button className="btn btn-secondary" disabled={downloading || pdfBlocked} onClick={handleDownload}>
           {downloading ? 'Generating…' : '⬇ Download PDF'}
         </button>
       </SectionCard>
@@ -81,7 +95,8 @@ export default function ReviewStep({ data, patch, setData }) {
           onChange={v => patch('distribution', { message: v })}
           rows={3}
         />
-        <button className="btn btn-primary" disabled={sending} onClick={handleSend}>
+        {pdfBlocked && <PdfBlockedNotice loadFailed={library.loadFailed} />}
+        <button className="btn btn-primary" disabled={sending || pdfBlocked} onClick={handleSend}>
           {sending ? 'Sending…' : 'Send & save this RAMS'}
         </button>
         {result && (
