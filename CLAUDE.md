@@ -25,7 +25,7 @@ DNS for hutchi.tech is in AWS Lightsail (`rams` CNAME points at the production N
 2. Commit and push to `origin` (rams-uat). Netlify deploys UAT automatically.
 3. Test on UAT. Only when UAT is confirmed working: `git push prod main` from the UAT folder (the `prod` remote points at the rams repo), then tag both repos (`git tag vX.Y.Z`, push the tag to `origin` and `prod`).
 4. Never edit the production folder directly. Never force-push to `prod main`. Ask before running any `git push prod` or tag push.
-5. Every release is tested on UAT with the Release Test Pack (Word document kept by Steven) and signed before `git push prod main`. Releases so far: v1.0.0 (ea92b59, go-live), v1.0.1 (ec03f9c, sign-in hardening), v1.0.2 (e727ccc, four-band risk ratings).
+5. Every release is tested on UAT with the Release Test Pack (Word document kept by Steven) and signed before `git push prod main`. Releases so far: v1.0.0 (ea92b59, go-live), v1.0.1 (ec03f9c, sign-in hardening), v1.0.2 (tag on e727ccc, four-band risk ratings; the code change is b517e90 and e727ccc only adds CLAUDE.md). v1.0.3 (3fea970, library must load before use) is on UAT awaiting Release Test Pack sign-off; not yet on production or tagged.
 
 ## Auth and roles
 - Token `roles` claim must equal exactly `Admin` or `User` (see `src/auth/msalConfig.js` and `netlify/functions/lib/auth.js`). The Entra app role Value must be `User`, not `Users`.
